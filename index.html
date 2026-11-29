@@ -53,7 +53,23 @@
       font-size: 34px; font-weight: 600; margin-bottom: 20px;
     }
     h1 { font-size: 36px; font-weight: 700; letter-spacing: -0.02em; }
-    .tagline { font-size: 17px; color: var(--text-secondary); margin-top: 6px; }
+    .tagline {
+      font-size: 14px; color: var(--text-secondary);
+      line-height: 1.9; margin-top: 10px;
+    }
+    .tagline-src {
+      display: block; margin-top: 6px;
+      font-size: 12px; color: var(--text-muted);
+      text-align: right;
+    }
+    /* 内容强调框：栏目内容统一框出并右移 */
+    .inner-box {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-left: 12%;
+    }
     .links { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
     .links a {
       display: inline-flex; align-items: center; gap: 8px;
@@ -116,7 +132,7 @@
       color: rgba(255, 255, 255, 0.95);
       font-size: 14px;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
-      margin-bottom: 165px;
+      margin-bottom: 40px;
     }
     footer a { color: #fff; }
     /* ===== 答题门 ===== */
@@ -197,13 +213,15 @@
       }
     }
     #banner-img.out { animation: banner-out 1s cubic-bezier(0.5, -0.3, 0.8, 0.4) both; }
-    /* ===== 阅读弹幕 ===== */
+    /* ===== 阅读弹幕：五行全屏分布 ===== */
     #danmaku {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
-      height: 178px; overflow: hidden; pointer-events: none;
-      padding: 0 0 6px;
+      position: fixed; inset: 0; z-index: 60;
+      display: flex; flex-direction: column;
+      justify-content: space-evenly;
+      overflow: hidden; pointer-events: none;
+      padding: 80px 0 46px;
     }
-    .dk-row { position: relative; height: 32px; margin-bottom: 16px; }
+    .dk-row { position: relative; height: 32px; }
     .dk-track {
       display: flex; width: max-content;
       animation: dk-marquee var(--d) linear infinite;
@@ -220,7 +238,11 @@
       transition: transform 0.25s ease, color 0.25s ease;
     }
     .dk-pill:hover { transform: scale(1.1) rotate(-0.5deg); color: var(--accent); }
-    .dk-row.paused .dk-pill.on { color: var(--accent); }
+    .dk-row.paused .dk-pill.on {
+      transform: scale(1.22);
+      color: var(--accent);
+      font-weight: 500;
+    }
     .dk-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
     .dk-row.paused .dk-dot { animation: dk-pulse 1.2s ease infinite; }
     @keyframes dk-pulse {
@@ -279,17 +301,25 @@
     <!-- 左栏 50%：原有内容 -->
     <div class="col col-left">
       <div class="card">
-        <div class="avatar">易</div>
-        <h1>易礼安</h1>
-        <p class="tagline">你劳nb！culr nb！</p>
+        <div class="inner-box">
+          <div class="avatar">易</div>
+          <h1>易礼安</h1>
+          <p class="tagline">"我能在风中站稳，是因为我不是努力尝试站在风中；风就是风；人能受得了地面上的阵阵狂风，所以也能禁得住高空的风。他们没有区别，不同的是头脑中怎么想。"
+            <span class="tagline-src">—— 《Educated 你当像鸟飞往你的山》</span>
+          </p>
+        </div>
       </div>
       <div class="card">
-        <h2>关于我</h2>
-        <p>斯多葛主义者，吾道不孤</p>
+        <div class="inner-box">
+          <h2>关于我</h2>
+          <p>斯多葛主义者，吾道不孤</p>
+        </div>
       </div>
       <div class="card">
-        <h2>项目</h2>
-        <p>Financial Book — 每天一本，bro.</p>
+        <div class="inner-box">
+          <h2>项目</h2>
+          <p>Financial Book — 每天一本，bro.</p>
+        </div>
       </div>
     </div>
 
@@ -300,7 +330,7 @@
           <h2>photo</h2>
           <button id="photo-toggle">展开照片 · 4 张 ▾</button>
         </div>
-        <div id="photo-list">
+        <div id="photo-list" class="inner-box" style="margin-left:0;">
         <img class="photo-item" src="photo1.jpg" alt="肥猫">
         <p class="photo-cap">沉思中的肥猫 · 淡定，是它教我的</p>
         <img class="photo-item" src="photo2.jpg" alt="佛香阁">
@@ -317,6 +347,7 @@
       <div class="card">
         <h2>智囊团</h2>
         <!-- 加成员方法：复制下面一段 member，改名字和描述 -->
+        <div class="inner-box">
         <div class="member">
           <div class="member-avatar">A</div>
           <div class="member-info">
@@ -332,6 +363,7 @@
           </div>
         </div>
         <p class="hint">告诉我成员名字/文件，我来帮你填充</p>
+        </div>
       </div>
     </div>
   </div>
@@ -486,7 +518,18 @@
         { t: "人们在收益状态下更倾向于规避损失，在亏损状态下更倾向于承担风险。", s: "《思考，快与慢》", c: "#d97706" },
         { t: "人们极度厌恶为得到其他好处而以增加风险为代价的交易。", s: "《思考，快与慢》", c: "#22c55e" },
         { t: "在获得时，偏向确定的事；在损失时，偏向赌一把。", s: "《思考，快与慢》", c: "#d97706" },
-        { t: "聚焦错觉的本质是眼见即为事实。", s: "《思考，快与慢》", c: "#22c55e" }
+        { t: "聚焦错觉的本质是眼见即为事实。", s: "《思考，快与慢》", c: "#22c55e" },
+        { t: "你永远不可能真正了解一个人，除非你从他的角度去看问题……", s: "《杀死一只知更鸟》", c: "#d97706" },
+        { t: "人们不喜欢他们身边有人比他们懂得更多。那会让他们很恼火。你说得再正确，也改变不了这些人。除非他们自己想学，否则一点办法也没有。你要么闭上嘴巴，要么就使用他们的语言。", s: "《杀死一只知更鸟》", c: "#22c55e" },
+        { t: "除非你穿上一个人的鞋子，像他一样走来走去，否则你永远无法真正了解一个人。", s: "《杀死一只知更鸟》", c: "#d97706" },
+        { t: "她说爸爸就像一株向日葵，会在雪地里冻死，来年二月需要把他带走，种在阳光下。", s: "《你当像鸟飞往你的山》", c: "#22c55e" },
+        { t: "一个男孩被一条流浪狗咬了，所有人都气愤至极。市长于是决定限制每家养狗的数量，不能超过两条，问题是，咬人的狗根本就不是家养的。", s: "《你当像鸟飞往你的山》", c: "#8b5cf6" },
+        { t: "我这一生中，这些直觉一直在教导我一个道理——只有依靠自己，胜算才更大。", s: "《你当像鸟飞往你的山》", c: "#d97706" },
+        { t: "在这样的记忆中，我看到的是一个坚不可摧、像石头一样难以对付的自己。起初我仅仅是让自己相信这一点，直到有一天它变成了现实。", s: "《你当像鸟飞往你的山》", c: "#e24b4a" },
+        { t: "无论你成为谁，无论你把自己变成了什么，那就是你本来的样子。", s: "《你当像鸟飞往你的山》", c: "#e24b4a" },
+        { t: "“如果你表现得像个孩子，”我说，“我就把你当孩子对待。”", s: "《你当像鸟飞往你的山》", c: "#8b5cf6" },
+        { t: "谁看见了他，他对他们说了什么，他们有多震惊，这些又有什么关系呢？我在乎的是他的想法；他才是我要失去的人。", s: "《你当像鸟飞往你的山》", c: "#e24b4a" },
+        { t: "只是随着年龄的增长，我开始思考，我的起点是否就是我的终点——一个人初具的雏形是否就是他唯一真实的样貌。", s: "《你当像鸟飞往你的山》", c: "#22c55e" }
       ];
       var box = document.createElement("div");
       box.id = "danmaku";
@@ -494,16 +537,15 @@
       source.id = "dk-source";
       document.body.appendChild(box);
       document.body.appendChild(source);
-      var speeds = [46, 60, 52];
-      var rows = [[], [], []];
-      QUOTES.forEach(function (q, i) { rows[i % 3].push(q); });
+      var speeds = [46, 58, 52, 64, 55];
+      var rows = [[], [], [], [], []];
+      QUOTES.forEach(function (q, i) { rows[i % 5].push(q); });
       rows.forEach(function (items, r) {
         var row = document.createElement("div");
         row.className = "dk-row";
         var track = document.createElement("div");
         track.className = "dk-track";
-        track.style.setProperty("--d", speeds[r] + "s");
-        for (var half = 0; half < 2; half++) {
+        track.style.setProperty("--d", speeds[r] + "s");        for (var half = 0; half < 2; half++) {
           var hd = document.createElement("div");
           hd.className = "dk-half";
           items.forEach(function (q, i) {
