@@ -285,9 +285,110 @@
       animation: banner-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     }
     #lightbox .lb-cap { color: #fff; font-size: 14px; text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
+    /* ===== 时段问候 ===== */
+    .quiz-greeting {
+      font-size: 13px; color: var(--text-muted);
+      margin-bottom: 14px; letter-spacing: 0.04em;
+    }
+    /* ===== 今日一签：翻转卡 ===== */
+    .fortune-card {
+      perspective: 900px; cursor: pointer;
+      height: 170px; margin-top: 6px; outline: none;
+    }
+    .fortune-inner {
+      position: relative; width: 100%; height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .fortune-card.flipped .fortune-inner { transform: rotateY(180deg); }
+    .fortune-face {
+      position: absolute; inset: 0;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 12px; padding: 18px 20px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; border: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    }
+    .fortune-front {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.10), rgba(255, 255, 255, 0.75));
+      color: var(--text-secondary); font-size: 15px;
+    }
+    .fortune-front small { display: block; margin-top: 8px; font-size: 11px; color: var(--text-muted); }
+    .fortune-back {
+      background: linear-gradient(135deg, rgba(240, 198, 116, 0.22), rgba(127, 209, 193, 0.18));
+      transform: rotateY(180deg);
+    }
+    .fortune-text { font-size: 14px; color: var(--text); line-height: 1.8; }
+    .fortune-from { font-size: 11px; color: var(--text-muted); margin-top: 10px; }
+    /* ===== 2026 阅读进度 ===== */
+    .reading-progress { margin-top: 16px; }
+    .rp-head {
+      display: flex; justify-content: space-between;
+      font-size: 12px; color: var(--text-secondary);
+    }
+    .rp-track {
+      height: 6px; border-radius: 999px;
+      background: rgba(0, 0, 0, 0.08); margin-top: 8px; overflow: hidden;
+    }
+    .rp-fill {
+      height: 100%; width: 0; border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #7fd1c1);
+      transition: width 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .rp-note { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+    /* ===== 肥猫气泡 ===== */
+    .cat-bubble {
+      position: fixed; z-index: 250; max-width: 220px;
+      background: rgba(255, 255, 255, 0.96); color: var(--text);
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 14px; font-size: 13px; line-height: 1.6;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+      pointer-events: none; opacity: 0; transform: translateY(8px) scale(0.9);
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .cat-bubble.show { opacity: 1; transform: translateY(0) scale(1); }
+    .cat-bubble::after {
+      content: ""; position: absolute; bottom: -7px; left: 24px;
+      width: 12px; height: 12px; background: rgba(255, 255, 255, 0.96);
+      border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      transform: rotate(45deg);
+    }
+    /* ===== 鼠标星尘 ===== */
+    .spark {
+      position: fixed; width: 4px; height: 4px; border-radius: 50%;
+      pointer-events: none; z-index: 55;
+      animation: spark-fly 0.9s ease-out forwards;
+    }
+    @keyframes spark-fly {
+      0% { opacity: 0.75; transform: translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(0.3); }
+    }
+    /* ===== 秘籍彩蛋 ===== */
+    #konami-overlay {
+      position: fixed; inset: 0; z-index: 400; display: none;
+      align-items: center; justify-content: center; flex-direction: column;
+      background: rgba(10, 14, 30, 0.82); backdrop-filter: blur(8px);
+      color: #fff; cursor: pointer; text-align: center;
+    }
+    #konami-overlay.show { display: flex; animation: konami-in 0.5s ease both; }
+    @keyframes konami-in { from { opacity: 0; } to { opacity: 1; } }
+    .konami-title {
+      font-size: 36px; font-weight: 700; letter-spacing: 0.14em;
+      background: linear-gradient(90deg, #f0c674, #7fd1c1, #f0c674);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: konami-glow 2s ease-in-out infinite alternate;
+    }
+    @keyframes konami-glow {
+      from { filter: drop-shadow(0 0 6px rgba(240, 198, 116, 0.4)); }
+      to { filter: drop-shadow(0 0 20px rgba(127, 209, 193, 0.8)); }
+    }
+    .konami-sub { font-size: 14px; margin-top: 14px; color: rgba(255, 255, 255, 0.85); }
+    .konami-tip { font-size: 11px; margin-top: 36px; color: rgba(255, 255, 255, 0.45); }
     @media (max-width: 480px) {
       .quiz-q { font-size: 19px; }
       .quiz-box { padding: 16px; }
+      .konami-title { font-size: 24px; }
     }
     @media (max-width: 900px) {
       .layout { flex-direction: column; }
@@ -319,6 +420,31 @@
         <div class="inner-box">
           <h2>项目</h2>
           <p>Financial Book — 每天一本，bro.</p>
+          <div class="reading-progress">
+            <div class="rp-head">
+              <span>2026 阅读进度</span>
+              <span id="rp-count">0 / 52 本</span>
+            </div>
+            <div class="rp-track"><div class="rp-fill" id="rp-fill"></div></div>
+            <p class="rp-note" id="rp-note"></p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="inner-box">
+          <h2>今日一签</h2>
+          <div class="fortune-card" id="fortune-card" tabindex="0" role="button" aria-label="点击抽一支斯多葛签">
+            <div class="fortune-inner">
+              <div class="fortune-face fortune-front">
+                点击抽一支斯多葛签
+                <small>每天第一签固定，之后随便抽</small>
+              </div>
+              <div class="fortune-face fortune-back">
+                <p class="fortune-text" id="fortune-text"></p>
+                <p class="fortune-from" id="fortune-from"></p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -331,7 +457,7 @@
           <button id="photo-toggle">展开照片 · 4 张 ▾</button>
         </div>
         <div id="photo-list" class="inner-box" style="margin-left:0;">
-        <img class="photo-item" src="photo1.jpg" alt="肥猫">
+        <img class="photo-item cat-photo" src="photo1.jpg" alt="肥猫">
         <p class="photo-cap">沉思中的肥猫 · 淡定，是它教我的</p>
         <img class="photo-item" src="photo2.jpg" alt="佛香阁">
         <p class="photo-cap">佛香阁 · 屹立百年，风雨不动</p>
@@ -371,6 +497,8 @@
     © 2026 易礼安
     <br>
     <span id="stoic-quote" style="font-size:12px; opacity:0.85;"></span>
+    <br>
+    <span id="visit-note" style="font-size:11px; opacity:0.7;"></span>
   </footer>
 
   <!-- 答题门 -->
@@ -380,6 +508,7 @@
         <span id="dot1" class="active"></span>
         <span id="dot2"></span>
       </div>
+      <p class="quiz-greeting" id="quiz-greeting"></p>
       <p class="quiz-q" id="quiz-q">第一关 · 我真名的缩写是？</p>
       <p class="quiz-sub" id="quiz-sub">小写字母 · 答对才能看到我的主页</p>
       <input class="quiz-input" id="quiz-input" type="text" autocomplete="off" spellcheck="false">
@@ -501,6 +630,96 @@
       ];
       var qEl2 = document.getElementById("stoic-quote");
       if (qEl2) qEl2.textContent = QUOTES[new Date().getDate() % QUOTES.length];
+
+      /* 时段问候：不同时间来，看到不同的开场白 */
+      var hour = new Date().getHours();
+      var greeting = hour < 6 ? "夜深了，斯多葛说：先睡，明天再征服世界" :
+        hour < 11 ? "早，晨读的人" :
+        hour < 14 ? "中午好，饭后再读两页" :
+        hour < 18 ? "下午好，风大，站稳" :
+        hour < 23 ? "晚上好，今天读了吗" :
+        "夜深了，读一会儿再睡？";
+      var greetEl = document.getElementById("quiz-greeting");
+      if (greetEl) greetEl.textContent = greeting;
+
+      /* 访客计数：记住这是第几次来 */
+      var visits = 1;
+      try {
+        visits = parseInt(localStorage.getItem("yxy_visits") || "0", 10) + 1;
+        localStorage.setItem("yxy_visits", String(visits));
+      } catch (e) {}
+      var visitEl = document.getElementById("visit-note");
+      if (visitEl) {
+        visitEl.textContent = visits === 1 ? "第一次来 · 慢慢看" :
+          "第 " + visits + " 次来 · 看来答题门没白设";
+      }
+
+      /* 2026 阅读进度：数字滚动 + 进度条生长 */
+      var READ = 24, TARGET = 52;
+      var fill = document.getElementById("rp-fill");
+      var rpCount = document.getElementById("rp-count");
+      var rpNote = document.getElementById("rp-note");
+      if (fill) {
+        setTimeout(function () { fill.style.width = Math.round(READ / TARGET * 100) + "%"; }, 300);
+        var n = 0;
+        var timer = setInterval(function () {
+          n++;
+          if (rpCount) rpCount.textContent = n + " / " + TARGET + " 本";
+          if (n >= READ) clearInterval(timer);
+        }, 45);
+        if (rpNote) rpNote.textContent = "距离目标还差 " + (TARGET - READ) + " 本 · Financial Book，每天一本";
+      }
+
+      /* 今日一签：每天第一签按日期固定，之后随机重抽，卡片翻转 */
+      var FORTUNES = [
+        { t: "你所控制的是你的心灵，其余皆非你所能主宰。", a: "爱比克泰德" },
+        { t: "阻碍行动的，也可以推动行动；阻碍道路的，也可以成为道路。", a: "马可·奥勒留" },
+        { t: "我们受苦，往往更多是在想象中，而非现实中。", a: "塞涅卡" },
+        { t: "不要为整场人生担忧，只问当下这一步该怎么走。", a: "马可·奥勒留" },
+        { t: "命运引领愿意的人，拖曳不愿意的人。", a: "塞涅卡" },
+        { t: "扰乱人心的，从来不是事物本身，而是你对它的判断。", a: "爱比克泰德" },
+        { t: "生命的幸福，在于心灵的平静。", a: "塞涅卡" }
+      ];
+      var fCard = document.getElementById("fortune-card");
+      var fText = document.getElementById("fortune-text");
+      var fFrom = document.getElementById("fortune-from");
+      function todayKey() {
+        var d = new Date();
+        return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+      }
+      function dayOfYear() {
+        var d = new Date();
+        return Math.floor((d.getTime() - new Date(d.getFullYear(), 0, 0).getTime()) / 86400000);
+      }
+      function drawFortune() {
+        if (!fCard) return;
+        fCard.classList.remove("flipped");
+        setTimeout(function () {
+          var key = todayKey();
+          var rec = null;
+          try { rec = JSON.parse(localStorage.getItem("yxy_fortune") || "null"); } catch (e) {}
+          var idx;
+          if (!rec || rec.date !== key) {
+            idx = dayOfYear() % FORTUNES.length;
+            rec = { date: key, count: 1, last: idx };
+          } else {
+            do { idx = Math.floor(Math.random() * FORTUNES.length); }
+            while (FORTUNES.length > 1 && idx === rec.last);
+            rec.count++;
+            rec.last = idx;
+          }
+          try { localStorage.setItem("yxy_fortune", JSON.stringify(rec)); } catch (e) {}
+          fText.textContent = "「" + FORTUNES[idx].t + "」";
+          fFrom.textContent = "—— " + FORTUNES[idx].a + (rec.count === 1 ? " · 今日第一签" : " · 再抽一次");
+          fCard.classList.add("flipped");
+        }, 420);
+      }
+      if (fCard) {
+        fCard.addEventListener("click", drawFortune);
+        fCard.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); drawFortune(); }
+        });
+      }
     })();
 
     /* ===== 阅读弹幕：三行循环，整行联动暂停，出处悬浮显示 ===== */
@@ -611,6 +830,7 @@
       lb.appendChild(cap);
       document.body.appendChild(lb);
       document.querySelectorAll(".photo-item").forEach(function (p) {
+        if (p.classList.contains("cat-photo")) return;
         p.addEventListener("click", function () {
           img.src = p.src;
           var pc = p.nextElementSibling;
@@ -619,6 +839,90 @@
         });
       });
       lb.addEventListener("click", function () { lb.classList.remove("show"); });
+    })();
+
+    /* ===== 肥猫彩蛋：点猫弹出斯多葛猫语录 ===== */
+    (function () {
+      var cat = document.querySelector(".cat-photo");
+      if (!cat) return;
+      var lines = [
+        "淡定，都是风。",
+        "朕已阅，退下吧。",
+        "不动如山，或如山上的猫。",
+        "今天也要优雅地躺着。",
+        "万物皆流，猫不动。"
+      ];
+      var i = 0;
+      var bubble = document.createElement("div");
+      bubble.className = "cat-bubble";
+      document.body.appendChild(bubble);
+      var hideTimer;
+      cat.addEventListener("click", function (e) {
+        e.stopImmediatePropagation();
+        var r = cat.getBoundingClientRect();
+        bubble.textContent = lines[i % lines.length];
+        i++;
+        bubble.style.left = Math.max(12, Math.min(r.left + 12, window.innerWidth - 240)) + "px";
+        bubble.style.top = Math.max(12, r.top - 62) + "px";
+        bubble.classList.add("show");
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(function () { bubble.classList.remove("show"); }, 2600);
+      });
+    })();
+
+    /* ===== 鼠标星尘：极淡的暖金/青蓝拖尾 ===== */
+    (function () {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (window.matchMedia && window.matchMedia("(hover: none)").matches) return;
+      var colors = ["#f0c674", "#7fd1c1", "#e8a87c"];
+      var last = 0;
+      document.addEventListener("mousemove", function (e) {
+        var now = Date.now();
+        if (now - last < 55) return;
+        last = now;
+        var s = document.createElement("span");
+        s.className = "spark";
+        s.style.left = e.clientX + "px";
+        s.style.top = e.clientY + "px";
+        s.style.background = colors[Math.floor(Math.random() * colors.length)];
+        s.style.setProperty("--sx", ((Math.random() - 0.5) * 60).toFixed(0) + "px");
+        s.style.setProperty("--sy", (-30 - Math.random() * 50).toFixed(0) + "px");
+        document.body.appendChild(s);
+        setTimeout(function () { s.remove(); }, 950);
+      });
+    })();
+
+    /* ===== 秘籍彩蛋：上上下下左右左右BA ===== */
+    (function () {
+      var CODE = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+      var pos = 0;
+      var ov = document.createElement("div");
+      ov.id = "konami-overlay";
+      ov.innerHTML = '<div class="konami-title">MOON UNLOCKED</div><p class="konami-sub">找到隐藏关卡了 · 今晚的月亮归你</p><p class="konami-tip">点击任意处关闭</p>';
+      document.body.appendChild(ov);
+      ov.addEventListener("click", function () { ov.classList.remove("show"); });
+      document.addEventListener("keydown", function (e) {
+        var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+        pos = (k === CODE[pos]) ? pos + 1 : (k === CODE[0] ? 1 : 0);
+        if (pos === CODE.length) {
+          pos = 0;
+          ov.classList.add("show");
+          for (var i = 0; i < 28; i++) {
+            setTimeout(function () {
+              var s = document.createElement("span");
+              s.className = "spark";
+              s.style.left = (Math.random() * 100).toFixed(0) + "vw";
+              s.style.top = (60 + Math.random() * 40).toFixed(0) + "vh";
+              s.style.width = s.style.height = "6px";
+              s.style.background = Math.random() > 0.5 ? "#f0c674" : "#7fd1c1";
+              s.style.setProperty("--sx", ((Math.random() - 0.5) * 40).toFixed(0) + "px");
+              s.style.setProperty("--sy", (-120 - Math.random() * 180).toFixed(0) + "px");
+              ov.appendChild(s);
+              setTimeout(function () { s.remove(); }, 1000);
+            }, i * 45);
+          }
+        }
+      });
     })();
   </script>
 </body>
